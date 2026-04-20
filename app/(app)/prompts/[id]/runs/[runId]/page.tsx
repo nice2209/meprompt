@@ -20,7 +20,7 @@ export default async function RunDetailPage({ params }: { params: { id: string; 
 
   return (
     <div className="space-y-10 max-w-3xl">
-      <RunViewer run={run as any} testCase={testCase as any} index={index} />
+      <RunViewer run={run} testCase={testCase} index={index} />
       <Separator />
       <ScoreForm promptId={params.id} executionId={run.id} />
       {feedback.length > 0 && (

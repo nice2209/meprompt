@@ -64,6 +64,18 @@ function RunCol({ label, text, meta }: { label: string; text: string; meta: stri
   )
 }
 
-function runMeta(r: any): string {
-  return `${r.latency_ms ?? '-'}ms · ${r.token_usage?.total ?? '-'}tok`
+type RunRow = {
+  latency_ms: number | null
+  token_usage: import('@/lib/supabase/database.types').Json | null
+}
+
+function getTotal(usage: import('@/lib/supabase/database.types').Json | null): string | number {
+  if (usage && typeof usage === 'object' && !Array.isArray(usage) && 'total' in usage) {
+    return usage.total as number
+  }
+  return '-'
+}
+
+function runMeta(r: RunRow): string {
+  return `${r.latency_ms ?? '-'}ms · ${getTotal(r.token_usage)}tok`
 }

@@ -1,10 +1,19 @@
+import type { Json } from '@/lib/supabase/database.types'
+
 type Run = {
   id: string; status: string; model: string;
-  latency_ms: number | null; token_usage: any;
+  latency_ms: number | null; token_usage: Json | null;
   output_text: string | null; error: string | null;
-  runtime_config: any; created_at: string;
+  runtime_config: Json; created_at: string;
 }
 type Case = { id: string; label: string | null; input_text: string }
+
+function getTotal(usage: Json | null): string {
+  if (usage && typeof usage === 'object' && !Array.isArray(usage) && 'total' in usage) {
+    return String(usage.total)
+  }
+  return '-'
+}
 
 export function RunViewer({ run, testCase, index }: { run: Run; testCase: Case | null; index: number }) {
   return (
@@ -14,7 +23,7 @@ export function RunViewer({ run, testCase, index }: { run: Run; testCase: Case |
         <div className="font-mono text-caption text-muted-foreground space-x-4">
           <span>{run.model}</span>
           <span>{run.latency_ms ?? '-'}ms</span>
-          <span>{run.token_usage?.total ?? '-'} tok</span>
+          <span>{getTotal(run.token_usage)} tok</span>
           <span className="uppercase">{run.status}</span>
         </div>
       </div>

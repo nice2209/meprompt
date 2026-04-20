@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import type { Route } from 'next'
+import type { Json } from '@/lib/supabase/database.types'
 
 type Run = {
   id: string
   status: 'pending' | 'running' | 'succeeded' | 'failed'
   model: string
   latency_ms: number | null
-  token_usage: any
+  token_usage: Json | null
   created_at: string
   prompt_version_id: string
   test_case_id: string | null
@@ -23,9 +24,16 @@ const statusClass: Record<Run['status'], string> = {
   failed: 'text-destructive',
 }
 
+function getTotal(usage: Json | null): string | number {
+  if (usage && typeof usage === 'object' && !Array.isArray(usage) && 'total' in usage) {
+    return usage.total as number
+  }
+  return '-'
+}
+
 export function RunCard({ run, index, href }: { run: Run; index: number; href: string }) {
   const id = '#' + String(index).padStart(3, '0')
-  const total = run.token_usage?.total ?? '-'
+  const total = getTotal(run.token_usage)
   return (
     <Link href={href as Route}
       className="block border border-border rounded-md p-4 hover:border-accent transition-colors">

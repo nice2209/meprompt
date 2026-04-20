@@ -27,7 +27,7 @@ export function RunTrigger({
       const json = await res.json()
       if (!res.ok || !json.ok) throw new Error(json.error ?? 'run failed')
       router.refresh()
-    } catch (e: any) { setError(e.message) }
+    } catch (e) { setError(e instanceof Error ? e.message : 'unknown error') }
     finally { setRunning(false) }
   }
 
