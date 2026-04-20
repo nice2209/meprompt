@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Write(C:/Users/admin/Desktop/Prompt/meprompt/.env.local.example)"
+    ]
+  }
+}
