@@ -20,6 +20,9 @@ type Version = {
 
 type TestCase = {
   id: string
+  label: string | null
+  input_text: string
+  sort_order: number
   [key: string]: unknown
 }
 
