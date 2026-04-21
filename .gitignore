@@ -37,3 +37,6 @@ next-env.d.ts
 
 # Claude Code local settings
 .claude/
+
+# oh-my-claudecode local state
+.omc/
